@@ -511,7 +511,7 @@ function render(){
   '<div class="rc dock gdock"><div class="rm" id="rm">'+rmsgs()+'</div><div class="rb">'+V.html()+'<input id="ri" maxlength="200" placeholder="رسالة للجميع..."><button id="rs">➤</button></div></div>';
   document.querySelectorAll('[data-seat]').forEach(x=>x.onclick=()=>moveSeat(+x.dataset.seat));
   document.querySelectorAll('[data-p]').forEach(x=>x.onclick=()=>profile(x.dataset.p));
-  if(rush&&room.status==='lobby'&&seated.length>=6&&Date.now()>=(room.hold||0)&&Date.now()-rushAt>3000){rushAt=Date.now();if(Game)Game.start(code)}
+  if(rush&&room.status==='lobby'&&seated.length>=6&&Date.now()>=(room.hold||0)&&Date.now()-rushAt>3000){rushAt=Date.now();if(Game)Game.start(code);else alert('Game module failed to load')
   if(host&&can&&!rush)$('s').onclick=()=>Game?Game.start(code,seated,room):toast('تعذر تحميل اللعبة');
   $('l').onclick=askLeave;
   const rd=$('rdt');if(rd)rd.onclick=roomEdit;
