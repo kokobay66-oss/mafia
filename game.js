@@ -161,7 +161,8 @@ async function api(op,params,code){
 }
 export async function start(code){
   const d=await api('start',{},code);
-  if(d&&d.ok===false&&d.error&&d.error!=='started')X.toast(d.error);
+  console.log('start result:',d);
+  if(!d||d.ok===false){ if(!d||d.error!=='started') X.toast((d&&d.error)||'السيرفر ما رد'); }
 }
 let tkBusy=false,tkPt=-1,tkAt=0,jit=0;
 /* لما ينتهي وقت المرحلة، كل لاعب يطلب من السيرفر ينقلها (واحد بس ينجح) */
